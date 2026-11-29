@@ -1,0 +1,37 @@
+# CHANGE example.co.za to the real domain everywhere below. Upload, then rename to .htaccess in the File Manager.
+# example.co.za: HTTPS, security headers, caching, 404 page, and the forms (send.php).
+Options -Indexes
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Everything on https://example.co.za
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^example\.co\.za$ [NC]
+  RewriteRule ^ https://example.co.za%{REQUEST_URI} [R=301,L]
+
+  # The contact and charity forms post here; send.php emails them
+  RewriteRule ^api/(enquiry|charity)/?$ send.php?form=$1 [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=300"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  <FilesMatch "\.(jpe?g|png|webp|svg|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|html)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# The Cloudflare headers file is not needed here
+<Files "_headers">
+  Require all denied
+</Files>

@@ -1,0 +1,10 @@
+{
+  "name": "site-steward-tools",
+  "private": true,
+  "type": "module",
+  "description": "Helper scripts for the Site Steward agent: CSS split/prune, pixel comparison, logo cut-out.",
+  "dependencies": {
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  }
+}
