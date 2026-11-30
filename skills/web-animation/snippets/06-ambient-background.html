@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 Ambient background</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: two soft blobs drift very slowly; transform only; paused when off screen or the tab is hidden */
+.ambient{position:relative;isolation:isolate;overflow:hidden;padding:clamp(4rem,10vw,8rem) clamp(1rem,5vw,3rem);border-radius:1.5rem;background:#faf7ff}
+.ambient::before,.ambient::after{content:"";position:absolute;z-index:-1;width:60%;aspect-ratio:1;border-radius:50%;filter:blur(60px);opacity:.45}
+.ambient::before{background:#c4a3dd;left:-10%;top:-20%}
+.ambient::after{background:#f1d58f;right:-10%;bottom:-30%}
+@media (prefers-reduced-motion:no-preference){
+  .ambient::before{animation:drift-a 22s ease-in-out infinite alternate}
+  .ambient::after{animation:drift-b 26s ease-in-out infinite alternate}
+}
+.ambient.paused::before,.ambient.paused::after{animation-play-state:paused}
+@keyframes drift-a{to{transform:translate(25%,15%) scale(1.1)}}
+@keyframes drift-b{to{transform:translate(-20%,-10%) scale(1.15)}}
+</style></head><body>
+<header class="demo-head"><h1>06 Ambient background</h1><p>Slow enough not to pull the eye from the text. <a href="index.html">All effects</a></p></header>
+<div class="stage"><section class="ambient"><h2>Calm, clear, ready to help.</h2><p>Text stays at full contrast; the light moves behind it.</p></section></div>
+<div class="spacer">Scroll: the drift pauses off screen</div><div class="spacer"></div>
+<script>const pauseOff=el=>{const io=new IntersectionObserver(es=>es.forEach(e=>el.classList.toggle("paused",!e.isIntersecting||document.hidden)));io.observe(el);document.addEventListener("visibilitychange",()=>el.classList.toggle("paused",document.hidden))}; document.querySelectorAll('.ambient').forEach(pauseOff);</script></body></html>

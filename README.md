@@ -12,6 +12,7 @@ Skills for AI coding agents (Claude Code, Cursor, Codex, ChatGPT, Gemini and oth
 | [`site-tests`](skills/site-tests/SKILL.md) | Adding a feature or fixing a bug: tests first, against the built site, with Node's built-in runner. |
 | [`honest-content`](skills/honest-content/SKILL.md) | Writing copy, captions, events or donation wording; choosing photos of people. Facts only, dignity first. |
 | [`media-pipeline`](skills/media-pipeline/SKILL.md) | Owner sends photos or videos: web sizes, phone crops, video compression, slideshows, galleries, a full-screen viewer. Includes scripts. |
+| [`web-animation`](skills/web-animation/SKILL.md) | "Add beautiful animations", "this feels busy": one focal effect per section, chosen from 31 effect types (self-drawing SVG, scrollytelling, morphing, kinetic type, page transitions, skeletons, 3D, AR and more). 31 runnable demos, a motion audit and a rule checker. |
 | [`visual-direction`](skills/visual-direction/SKILL.md) | "Make it look like this", "use our original colours": brand and reference turned into a consistent, accessible token system. |
 
 ## Install
@@ -33,6 +34,7 @@ Start a new session; Claude picks a skill when its description matches the task,
 ## Requirements for the scripts
 - Node 20+ (`check-devices.mjs` needs `--experimental-websocket` on Node 20/21; Node 22+ has WebSocket built in).
 - Chrome or another Chromium browser for screenshots and device checks.
+- The web-animation demos run in any current browser from a local server (`python3 -m http.server` in `skills/web-animation/snippets`); `node snippets/check.mjs` checks them.
 - `cwebp`, plus `sips` (macOS) or ImageMagick, for images. macOS `swiftc` for the video encoder, or use the ffmpeg command in the media-pipeline skill.
 
 ## Editing

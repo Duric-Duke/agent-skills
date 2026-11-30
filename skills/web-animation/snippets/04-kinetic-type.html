@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 Kinetic type</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: screen readers get the real sentence (aria-label); the split words are hidden from them */
+.kinetic{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0}
+.kinetic .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.kinetic .w > span{display:inline-block}
+.kinetic .hl{color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  .js .kinetic .w > span{transform:translateY(105%)}
+  .js .kinetic.in .w > span{transform:none;transition:transform .7s var(--ease-out) calc(var(--i)*60ms)}
+}
+</style></head><body>
+<header class="demo-head"><h1>04 Kinetic type</h1><p>Words rise out of a mask, 60 ms apart. Use on one headline only. <a href="index.html">All effects</a></p></header>
+<div class="spacer">Scroll down</div>
+<div class="stage"><h2 class="kinetic" data-split aria-label="Websites that work, built for real people.">Websites that <span class="hl">work</span>, built for real people.</h2></div>
+<div class="spacer"></div>
+<script>
+document.documentElement.classList.add('js');
+document.querySelectorAll('[data-split]').forEach(h=>{let i=0;
+  const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}
+      const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');const s=document.createElement('span');s.style.setProperty('--i',i++);s.textContent=t;w.append(s);f.append(w)});n.replaceWith(f)}
+    else [...n.childNodes].forEach(wrap)};
+  [...h.childNodes].forEach(wrap)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.5});
+document.querySelectorAll('.kinetic').forEach(el=>io.observe(el));
+</script></body></html>

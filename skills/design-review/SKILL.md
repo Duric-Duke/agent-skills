@@ -29,6 +29,7 @@ Give each a fresh context (a sub-agent, a second chat, or a colleague) and only 
 - Keyboard: tab order for the first 25 stops, a visible focus ring on each, Escape closes menus and dialogs, focus returns to the control that opened them.
 - Every internal link and image returns 200; every image has alt text, width and height.
 - Media: video and heavy files load only when asked for; bytes on first load at phone and desktop size.
+- Motion: paste the web-animation skill's `snippets/motion-audit.js` with each animated section in view; report every animation (duration, delay, easing, iterations), loops still running off screen, overshoot easing, the time from entering view to the last frame, and whether the page is complete with reduced motion emulated.
 
 *Done when* both reports are back.
 
@@ -51,3 +52,5 @@ Rebuild, rerun the tests, look at the changed areas once more, then deploy if th
 - Tap targets under 44 px: social icons, footer links, back links.
 - Captions that claim more than the photo shows ("opening a library" on a photo of a crowd).
 - Wording that implies earmarking or no overheads.
+- Motion as spectacle: several effects stacked in one section (counter, sheen, bounce, glow, endless background drift), sequences over 1.5 s that leave text faded, loops running off screen. Keep one focal effect that belongs to the subject (see the web-animation skill).
+- The one action buried: a helpline, phone number or Donate button placed last or under 44 px tall.

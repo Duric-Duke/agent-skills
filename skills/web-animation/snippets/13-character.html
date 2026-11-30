@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13 Character</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: the character reacts to the visitor (hover, focus, tap) instead of looping */
+.buddy{width:10rem;border:0;background:none;padding:0}
+.buddy svg{width:100%;height:auto}
+.buddy .arm{transform-origin:118px 92px;transition:transform .3s var(--ease-out)}
+.buddy .lid{transform-origin:center 60px;transform:scaleY(0)}
+@media (prefers-reduced-motion:no-preference){
+  .buddy:hover .arm,.buddy:focus-visible .arm,.buddy.wave .arm{animation:wave .9s var(--ease-out)}
+  .buddy:hover .lid,.buddy:focus-visible .lid,.buddy.wave .lid{animation:blink .9s}
+}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-25deg)}55%{transform:rotate(10deg)}80%{transform:rotate(-12deg)}}
+@keyframes blink{0%,40%,60%,100%{transform:scaleY(0)}50%{transform:scaleY(1)}}
+</style></head><body>
+<header class="demo-head"><h1>13 Character</h1><p>Hover, focus or tap: the guide waves once. <a href="index.html">All effects</a></p></header>
+<div class="stage"><button class="buddy" type="button" aria-label="Say hello to the guide">
+<svg viewBox="0 0 160 170" aria-hidden="true">
+  <rect x="45" y="85" width="70" height="70" rx="20" fill="#5b1580"/>
+  <circle cx="80" cy="55" r="34" fill="#f3d9b1"/>
+  <circle cx="68" cy="58" r="4" fill="#14181f"/><circle cx="92" cy="58" r="4" fill="#14181f"/>
+  <rect class="lid" x="60" y="50" width="40" height="12" fill="#f3d9b1"/>
+  <path d="M68 72 q12 10 24 0" fill="none" stroke="#14181f" stroke-width="3" stroke-linecap="round"/>
+  <path class="arm" d="M112 95 l20 -30" stroke="#5b1580" stroke-width="12" stroke-linecap="round"/>
+</svg></button></div>
+<script>
+const b=document.querySelector('.buddy');b.onclick=()=>{b.classList.remove('wave');void b.offsetWidth;b.classList.add('wave')};
+</script></body></html>

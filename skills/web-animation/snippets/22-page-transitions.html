@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22 Page transitions</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: View Transitions API. The photo is a shared element: it grows from the card into the detail view.
+   For multi-page sites add @view-transition{navigation:auto} to both pages instead of the script. */
+.card{display:flex;gap:1rem;align-items:center;padding:1rem;border-radius:1rem;background:#fff;border:1px solid #e2ded5;cursor:pointer;max-width:24rem}
+.thumb{width:5rem;aspect-ratio:1;border-radius:.75rem;background:linear-gradient(135deg,#5b1580,#d4a62a);view-transition-name:hero-photo}
+.detail .thumb{width:100%;max-width:36rem;aspect-ratio:16/9;border-radius:1.25rem}
+::view-transition-group(hero-photo){animation-duration:.35s;animation-timing-function:var(--ease-out)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style></head><body>
+<header class="demo-head"><h1>22 Page transitions</h1><p>Open the card; go back with the button. Browsers without the API change instantly. <a href="index.html">All effects</a></p></header>
+<main class="stage" id="view"></main>
+<script>
+const views={list:`<button class="card" data-go="detail"><span class="thumb"></span><span><strong>Library opening</strong><br>See photos</span></button>`,
+  detail:`<div class="detail"><div class="thumb"></div><h2>Library opening</h2><p>Detail view.</p><button class="card" data-go="list" style="max-width:10rem">Back</button></div>`};
+const view=document.getElementById('view');
+const show=name=>{view.innerHTML=views[name];view.querySelector('[data-go]').onclick=e=>go(e.currentTarget.dataset.go);view.querySelector('button,h2')?.focus?.()};
+const go=name=>document.startViewTransition?document.startViewTransition(()=>show(name)):show(name);
+show('list');
+</script></body></html>

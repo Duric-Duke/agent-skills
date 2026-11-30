@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 AR and 3D model</title><link rel="stylesheet" href="_base.css">
+<!-- COPY: Google's <model-viewer> web component (Apache-2.0). Load it only on the page that shows a model. -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>model-viewer{width:100%;max-width:36rem;aspect-ratio:1;border-radius:1rem;background:#ece8df}</style></head><body>
+<header class="demo-head"><h1>03 AR and 3D model</h1><p>Turn it with a finger or mouse. On a supported phone, "View in your space" places it in the room through the camera. The sample model is from the model-viewer project; use your own .glb (and .usdz for iPhone). <a href="index.html">All effects</a></p></header>
+<div class="stage">
+<model-viewer id="mv" src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" alt="A 3D astronaut you can rotate"
+  camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" loading="lazy" poster="">
+  <button slot="ar-button" style="position:absolute;left:1rem;bottom:1rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:999px;border:0;background:#14181f;color:#fff">View in your space</button>
+</model-viewer>
+</div>
+<script>
+// auto-rotate only when the visitor allows motion
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('mv').setAttribute('auto-rotate','');
+</script></body></html>

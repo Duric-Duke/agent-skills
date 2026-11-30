@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28 Glass</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: frosted caption over a colourful, slowly moving background; solid fallback where backdrop-filter is missing */
+.glass-scene{position:relative;overflow:hidden;border-radius:1.5rem;min-height:22rem;display:grid;place-items:end start;padding:1.5rem;
+  background:radial-gradient(circle at 20% 30%,#c084fc,transparent 40%),radial-gradient(circle at 80% 60%,#fbbf24,transparent 40%),#1e1b4b;background-size:160% 160%}
+@media (prefers-reduced-motion:no-preference){.glass-scene{animation:pan 16s ease-in-out infinite alternate}}
+.glass-scene.paused{animation-play-state:paused}
+@keyframes pan{to{background-position:100% 100%}}
+.glass{max-width:22rem;padding:1.25rem;border-radius:1rem;color:#fff;background:rgba(20,24,31,.72);border:1px solid rgba(255,255,255,.2)}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.glass{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}}
+</style></head><body>
+<header class="demo-head"><h1>28 Glass</h1><p>Check the caption's contrast on the brightest part of the background. <a href="index.html">All effects</a></p></header>
+<div class="stage"><div class="glass-scene"><div class="glass"><strong>Year-end concert</strong><br>Saturday 13 December, 18:00</div></div></div>
+<script>
+const s=document.querySelector('.glass-scene');new IntersectionObserver(([e])=>s.classList.toggle('paused',!e.isIntersecting)).observe(s);
+document.addEventListener('visibilitychange',()=>s.classList.toggle('paused',document.hidden));
+</script></body></html>

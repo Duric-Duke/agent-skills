@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31 Stop-motion</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: one sprite strip, steps() jumps frame to frame. Here the strip is inline SVG; use one image file in practice. */
+.sprite{width:8rem;aspect-ratio:1;overflow:hidden;border-radius:1rem;background:#fff;border:1px solid #e2ded5}
+.sprite svg{display:block;width:400%;height:100%}
+@media (prefers-reduced-motion:no-preference){.sprite.play svg{animation:frames .6s steps(4) 3}}
+@keyframes frames{to{transform:translateX(-100%)}}
+</style></head><body>
+<header class="demo-head"><h1>31 Stop-motion</h1><p>A paper sun in four frames, played three times when tapped. <a href="index.html">All effects</a></p></header>
+<div class="stage"><button class="sprite" type="button" aria-label="Play the sun animation"><svg viewBox="0 0 400 100" aria-hidden="true">
+<g fill="#d4a62a"><circle cx="50" cy="50" r="18"/><circle cx="150" cy="50" r="20"/><circle cx="250" cy="50" r="22"/><circle cx="350" cy="50" r="20"/></g>
+<g stroke="#d4a62a" stroke-width="6" stroke-linecap="round"><path d="M50 15v8M50 77v8M15 50h8M77 50h8"/><path d="M125 25l6 6M169 69l6 6M125 75l6-6M169 31l6-6"/><path d="M250 10v10M250 80v10M210 50h10M280 50h10"/><path d="M322 22l7 7M371 71l7 7M322 78l7-7M371 29l7-7"/></g>
+</svg></button></div>
+<script>const s=document.querySelector('.sprite');s.onclick=()=>{s.classList.remove('play');void s.offsetWidth;s.classList.add('play')};</script>
+</body></html>

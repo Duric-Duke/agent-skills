@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 Logo reveal</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: mark unmasks from the left, wordmark follows; plays once per visit (sessionStorage) */
+.brand{display:inline-flex;align-items:center;gap:.75rem;font-weight:800;font-size:1.6rem;color:var(--ink)}
+.brand svg{width:3rem;height:3rem}
+@media (prefers-reduced-motion:no-preference){
+  .intro .brand svg{animation:mark-in .7s var(--ease-out) both}
+  .intro .brand span{animation:word-in .5s var(--ease-out) .35s both}
+}
+@keyframes mark-in{from{clip-path:inset(0 100% 0 0);transform:scale(.9)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes word-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+</style></head><body>
+<header class="demo-head"><h1>10 Logo reveal</h1><p>Runs on the first page of a visit only. Reload: it won't replay until a new tab. <a href="index.html">All effects</a></p></header>
+<div class="stage"><a class="brand" href="#" aria-label="Siyakha Digital, home">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="12" height="12" rx="3" fill="#d4a62a"/><rect x="30" y="4" width="12" height="12" rx="3" fill="#d4a62a"/><rect x="14" y="19" width="12" height="12" rx="3" fill="#5b1580"/><rect x="2" y="34" width="12" height="12" rx="3" fill="#d4a62a"/><rect x="18" y="34" width="12" height="12" rx="3" fill="#d4a62a"/></svg>
+  <span>Siyakha Digital</span></a></div>
+<script>
+try{ if(!sessionStorage.getItem('logo-seen')){document.documentElement.classList.add('intro');sessionStorage.setItem('logo-seen','1')} }catch(e){}
+</script></body></html>

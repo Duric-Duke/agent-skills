@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 Self-drawing stroke</title><link rel="stylesheet" href="_base.css">
+<!-- COPY: styles -->
+<style>
+.draw{width:4rem;height:auto;fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){
+  .js .draw path{stroke-dasharray:1;stroke-dashoffset:1}
+  .js .draw.in path{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s var(--ease-draw) .2s}
+}
+.title{display:flex;gap:1rem;align-items:flex-start}.title h2{margin:0;font-size:2.2rem;line-height:1.1}
+</style></head><body>
+<header class="demo-head"><h1>08 Self-drawing stroke</h1><p>An awareness ribbon draws itself once when it scrolls into view. <a href="index.html">All effects</a></p></header>
+<div class="spacer">Scroll down</div>
+<!-- COPY: markup. pathLength="1" lets one dash value fit any path. -->
+<div class="stage title">
+  <svg class="draw" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><path pathLength="1" d="M9 60 L25 28 C31 17 29 5 20 4 C11 5 9 17 15 28 L31 60"/></svg>
+  <h2>16 Days of Activism<br><small>against gender-based violence</small></h2>
+</div>
+<div class="spacer"></div>
+<!-- COPY: script (play once when seen) -->
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.draw').forEach(el=>io.observe(el));
+</script></body></html>

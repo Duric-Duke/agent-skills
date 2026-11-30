@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23 Hero entrance</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: one rehearsed sequence, done in 0.8 s; the button is usable from the first frame */
+.hero{min-height:80vh;display:grid;align-content:center;gap:1.25rem;padding:2rem clamp(1rem,5vw,3rem);background:#14181f;color:#fff;overflow:hidden}
+.hero h1{margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:1}
+.hero p{margin:0;max-width:34rem;color:#d1d5db}
+.hero .cta{justify-self:start;min-height:3rem;padding:.75rem 1.5rem;border-radius:999px;background:var(--accent-2);color:#14181f;font-weight:800;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:rise .7s var(--ease-out) both}
+  .hero p{animation:rise .7s var(--ease-out) .1s both}
+  .hero .cta{animation:fade .4s ease .2s both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:.001}to{opacity:1}}
+</style></head><body>
+<section class="hero"><h1>Websites that work.</h1><p>For small businesses and NPOs: fast, honest, easy to update.</p><a class="cta" href="#">See our work</a></section>
+<header class="demo-head"><p>23 Hero entrance. <a href="index.html">All effects</a></p></header>
+</body></html>

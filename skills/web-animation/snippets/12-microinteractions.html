@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 Microinteractions</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: press, valid tick, copy confirmation. All under 200 ms. */
+.btn{min-height:2.75rem;padding:.6rem 1.25rem;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;transition:transform .12s var(--ease-out),background .15s}
+.btn:active{transform:scale(.96)}
+.field{display:grid;gap:.35rem;max-width:22rem}
+.field input{padding:.7rem .9rem;border:1px solid #c9c5bc;border-radius:.6rem;font:inherit}
+.field .ok{display:inline-flex;align-items:center;gap:.35rem;color:#166534;font-size:.9rem;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s var(--ease-out)}
+.field input:valid:not(:placeholder-shown) + .ok{opacity:1;transform:none}
+.copy-row{display:flex;gap:.75rem;align-items:center}
+.copied{color:#166534;font-weight:700;opacity:0;transition:opacity .15s}.copied.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.btn,.field .ok{transition:none}.btn:active{transform:none}}
+</style></head><body>
+<header class="demo-head"><h1>12 Microinteractions</h1><p>Feedback on the controls that matter. <a href="index.html">All effects</a></p></header>
+<div class="stage" style="display:grid;gap:2rem">
+<button class="btn" type="button">Press me</button>
+<label class="field">Email<input type="email" placeholder="you@example.com" required><span class="ok" aria-live="polite"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Looks right</span></label>
+<div class="copy-row"><code>ACC 1234 5678</code><button class="btn copy" type="button" data-copy="ACC12345678">Copy</button><span class="copied" role="status"></span></div>
+</div>
+<script>
+document.querySelector('.copy').onclick=async e=>{const s=document.querySelector('.copied');
+  try{await navigator.clipboard.writeText(e.currentTarget.dataset.copy);s.textContent='Copied'}catch(_){s.textContent='Copy failed: select the number and copy it'}
+  s.classList.add('show');clearTimeout(s.t);s.t=setTimeout(()=>s.classList.remove('show'),2000)};
+</script></body></html>

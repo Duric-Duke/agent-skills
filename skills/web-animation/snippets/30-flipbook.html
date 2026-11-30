@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 Flipbook</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: pages turn in 3D; buttons and arrow keys; offer the PDF or plain page too */
+.book{position:relative;width:min(100%,32rem);aspect-ratio:3/2;perspective:1600px;margin:auto}
+.page{position:absolute;inset:0 0 0 50%;transform-origin:left;transform-style:preserve-3d;transition:transform .7s var(--ease-out)}
+.page.turned{transform:rotateY(-180deg)}
+.page > div{position:absolute;inset:0;backface-visibility:hidden;padding:1.25rem;background:#fffdf7;border:1px solid #e2ded5;display:grid;place-items:center;font-weight:700}
+.page .back{transform:rotateY(180deg)}
+.book-nav{display:flex;gap:.5rem;justify-content:center;margin-top:1rem}
+.book-nav button{min-height:2.75rem;padding:.5rem 1rem;border-radius:999px;border:1px solid #c9c5bc;background:#fff}
+@media (prefers-reduced-motion:reduce){.page{transition:none}}
+</style></head><body>
+<header class="demo-head"><h1>30 Flipbook</h1><p>A three-page menu. Arrow keys work too. <a href="index.html">All effects</a></p></header>
+<div class="stage"><div class="book" aria-roledescription="flipbook" aria-label="Menu">
+  <div class="page" style="z-index:3"><div class="front">Menu</div><div class="back">Starters</div></div>
+  <div class="page" style="z-index:2"><div class="front">Mains</div><div class="back">Desserts</div></div>
+  <div class="page" style="z-index:1"><div class="front">Drinks</div><div class="back">Thank you</div></div>
+</div><div class="book-nav"><button type="button" id="prev">Previous page</button><button type="button" id="next">Next page</button></div><p id="pg" role="status" style="text-align:center"></p></div>
+<script>
+const pages=[...document.querySelectorAll('.page')];let n=0;
+const set=()=>{pages.forEach((p,i)=>{p.classList.toggle('turned',i<n);p.style.zIndex=i<n?i+1:pages.length-i});document.getElementById('pg').textContent=`Spread ${n+1} of ${pages.length+1}`};
+const go=d=>{n=Math.max(0,Math.min(pages.length,n+d));set()};
+document.getElementById('next').onclick=()=>go(1);document.getElementById('prev').onclick=()=>go(-1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});set();
+</script></body></html>

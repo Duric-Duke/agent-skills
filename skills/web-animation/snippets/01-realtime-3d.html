@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 Real-time 3D</title><link rel="stylesheet" href="_base.css">
+<style>.gl{width:100%;max-width:36rem;aspect-ratio:16/10;border-radius:1rem;display:block;background:#14181f}</style></head><body>
+<header class="demo-head"><h1>01 Real-time 3D (plain WebGL)</h1><p>A GPU-drawn surface. Renders only while on screen; a still frame for reduced motion or no WebGL. For models, use three.js or &lt;model-viewer&gt;. <a href="index.html">All effects</a></p></header>
+<div class="stage"><canvas class="gl" role="img" aria-label="Flowing purple and gold light"></canvas></div>
+<div class="spacer">Scroll: rendering stops off screen</div><div class="spacer"></div>
+<script>
+// COPY: a full-screen fragment shader with an on-screen-only render loop
+const c=document.querySelector('.gl'),gl=c.getContext('webgl');
+if(gl){
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
+  const fs='precision mediump float;uniform vec2 r;uniform float t;void main(){vec2 u=gl_FragCoord.xy/r;float w=sin(u.x*6.+t)*.5+sin(u.y*5.-t*.8)*.5;vec3 a=vec3(.36,.08,.5),b=vec3(.83,.65,.16);gl_FragColor=vec4(mix(a,b,smoothstep(-.6,.9,w+u.y-.4)),1.);}';
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,'r'),uT=gl.getUniformLocation(pr,'t');
+  const draw=t=>{const d=Math.min(devicePixelRatio,2);c.width=c.clientWidth*d;c.height=c.clientHeight*d;gl.viewport(0,0,c.width,c.height);gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,t/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let on=false,raf=0;
+  const loop=t=>{draw(t);if(on)raf=requestAnimationFrame(loop)};
+  draw(1500);
+  if(!still)new IntersectionObserver(([e])=>{on=e.isIntersecting&&!document.hidden;cancelAnimationFrame(raf);if(on)raf=requestAnimationFrame(loop)}).observe(c);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){on=false;cancelAnimationFrame(raf)}});
+}
+</script></body></html>

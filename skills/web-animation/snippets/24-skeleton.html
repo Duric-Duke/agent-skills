@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24 Skeleton</title><!-- loop-ok: the shimmer exists only while content is loading --><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: placeholders in the content's own shape; shown only if loading takes longer than 300 ms */
+.list{display:grid;gap:1rem;max-width:28rem}
+.item{display:flex;gap:1rem;align-items:center;padding:1rem;border-radius:1rem;background:#fff;border:1px solid #e2ded5}
+.sk{border-radius:.4rem;background:#e7e4dc}
+.sk.avatar{width:3rem;height:3rem;border-radius:50%}.sk.line{height:.8rem;margin:.35rem 0}
+@media (prefers-reduced-motion:no-preference){
+  .sk{background:linear-gradient(90deg,#e7e4dc 30%,#f3f1ec 50%,#e7e4dc 70%) 0 0/300% 100%;animation:shimmer 1.4s linear infinite}
+}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+.avatar-real{width:3rem;height:3rem;border-radius:50%;background:#5b1580}
+</style></head><body>
+<header class="demo-head"><h1>24 Skeleton</h1><p>Simulated 1.5 s load. <button id="again" type="button">Load again</button> <a href="index.html">All effects</a></p></header>
+<div class="stage"><div class="list" id="list" aria-busy="true" aria-live="polite"></div></div>
+<script>
+const list=document.getElementById('list');
+const skel='<div class="item" aria-hidden="true"><span class="sk avatar"></span><span style="flex:1"><span class="sk line" style="display:block;width:60%"></span><span class="sk line" style="display:block;width:85%"></span></span></div>'.repeat(3);
+const real=['Thandi M.','Sipho K.','Lerato N.'].map(n=>`<div class="item"><span class="avatar-real"></span><span><strong>${n}</strong><br>Volunteer</span></div>`).join('');
+function load(){list.setAttribute('aria-busy','true');list.innerHTML='';
+  const t=setTimeout(()=>{list.innerHTML=skel},300);        // no flash for fast loads
+  setTimeout(()=>{clearTimeout(t);list.innerHTML=real;list.setAttribute('aria-busy','false')},1500)}
+document.getElementById('again').onclick=load;load();
+</script></body></html>

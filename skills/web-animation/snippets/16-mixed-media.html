@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16 Mixed media</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: photo, drawn shapes, type and grain arrive together as one collage. Replace .photo's background with a real <img>. */
+.collage{position:relative;max-width:36rem;aspect-ratio:4/3}
+.collage .photo{position:absolute;inset:8% 12% 0 0;border-radius:.5rem;background:linear-gradient(160deg,#94a3b8,#334155)}
+.collage .tape{position:absolute;top:2%;left:30%;width:28%;height:10%;background:rgba(212,166,42,.85);rotate:-6deg}
+.collage .scribble{position:absolute;right:0;bottom:12%;width:40%;fill:none;stroke:#5b1580;stroke-width:5;stroke-linecap:round}
+.collage .label{position:absolute;left:-2%;bottom:6%;padding:.3rem .8rem;background:#fff;font-weight:900;font-size:clamp(1.4rem,4vw,2.2rem);rotate:-3deg}
+.collage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){
+  .js .collage > *{opacity:0}
+  .js .collage.in .photo{animation:clip .7s var(--ease-out) forwards}
+  .js .collage.in .tape{animation:drop .4s var(--ease-out) .35s forwards}
+  .js .collage.in .label{animation:drop .4s var(--ease-out) .45s forwards}
+  .js .collage.in .scribble{opacity:1}
+  .js .collage .scribble path{stroke-dasharray:1;stroke-dashoffset:1}
+  .js .collage.in .scribble path{stroke-dashoffset:0;transition:stroke-dashoffset .7s var(--ease-draw) .5s}
+}
+@keyframes clip{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes drop{from{opacity:0;translate:0 -12px}to{opacity:1;translate:0}}
+</style></head><body>
+<header class="demo-head"><h1>16 Mixed media</h1><p>A collage that assembles once. <a href="index.html">All effects</a></p></header>
+<div class="spacer">Scroll down</div>
+<div class="stage"><figure class="collage" aria-label="Event collage: Youth Day 2026"><div class="photo"></div><div class="tape"></div>
+<svg class="scribble" viewBox="0 0 100 40" aria-hidden="true"><path pathLength="1" d="M4 30 C20 4 36 36 52 14 S80 32 96 8"/></svg><span class="label">YOUTH DAY</span></figure></div>
+<div class="spacer"></div>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.collage').forEach(el=>io.observe(el));
+</script></body></html>

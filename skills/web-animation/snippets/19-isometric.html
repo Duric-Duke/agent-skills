@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19 Isometric</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: one isometric plane; every object sits on it, so the angles always agree. Blocks rise one by one. */
+.iso{width:min(100%,22rem);aspect-ratio:1;margin:2rem auto;transform:rotateX(55deg) rotateZ(45deg);transform-style:preserve-3d;display:grid;grid-template-columns:repeat(3,1fr);gap:8%;padding:8%;background:#e7e2d6;border-radius:.5rem}
+.iso .box{position:relative;transform-style:preserve-3d;background:#5b1580;transform:translateZ(var(--h,20px))}
+.iso .box::before,.iso .box::after{content:"";position:absolute;background:#3f0e59}
+.iso .box::before{left:0;top:100%;width:100%;height:var(--h,20px);transform-origin:top;transform:rotateX(-90deg)}
+.iso .box::after{left:100%;top:0;width:var(--h,20px);height:100%;transform-origin:left;transform:rotateY(90deg);background:#2e0a40}
+.iso .box.g{background:#d4a62a}.iso .box.g::before{background:#a67f17}.iso .box.g::after{background:#7d600f}
+@media (prefers-reduced-motion:no-preference){
+  .js .iso .box{transform:translateZ(0)}
+  .js .iso.in .box{transform:translateZ(var(--h,20px));transition:transform .5s var(--ease-out) calc(var(--i)*40ms)}
+}
+</style></head><body>
+<header class="demo-head"><h1>19 Isometric</h1><p>A small city of brands assembling. <a href="index.html">All effects</a></p></header>
+<div class="spacer">Scroll down</div>
+<div class="stage"><div class="iso" role="img" aria-label="Isometric blocks of different heights">
+<span class="box" style="--h:30px;--i:0"></span><span class="box g" style="--h:60px;--i:1"></span><span class="box" style="--h:20px;--i:2"></span>
+<span class="box g" style="--h:40px;--i:3"></span><span class="box" style="--h:80px;--i:4"></span><span class="box g" style="--h:25px;--i:5"></span>
+<span class="box" style="--h:45px;--i:6"></span><span class="box g" style="--h:30px;--i:7"></span><span class="box" style="--h:55px;--i:8"></span></div></div>
+<div class="spacer"></div>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.iso').forEach(el=>io.observe(el));
+</script></body></html>

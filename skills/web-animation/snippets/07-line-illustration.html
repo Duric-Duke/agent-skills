@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 Line illustration</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: a few strokes draw one after another; --i sets each stroke's turn */
+.line-art{width:min(100%,26rem);fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.line-art .accent{stroke:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  .js .line-art path{stroke-dasharray:1;stroke-dashoffset:1}
+  .js .line-art.in path{stroke-dashoffset:0;transition:stroke-dashoffset .9s var(--ease-draw) calc(var(--i)*.25s)}
+}
+</style></head><body>
+<header class="demo-head"><h1>07 Line illustration</h1><p>A delivery van and its route draw in four strokes, about 1.6 s in total. <a href="index.html">All effects</a></p></header>
+<div class="spacer">Scroll down</div>
+<div class="stage">
+<svg class="line-art" viewBox="0 0 260 140" role="img" aria-label="A delivery van driving along a route to a house">
+  <path pathLength="1" style="--i:0" d="M20 100 h120 v-50 h40 l30 25 v25 h-190z"/>
+  <path pathLength="1" style="--i:1" d="M55 112 a12 12 0 1 0 .1 0 M175 112 a12 12 0 1 0 .1 0"/>
+  <path pathLength="1" style="--i:2" class="accent" d="M10 128 C80 128 120 132 200 128 S240 110 245 90"/>
+  <path pathLength="1" style="--i:3" d="M228 90 l17 -18 l17 18 v25 h-34z"/>
+</svg>
+</div>
+<div class="spacer"></div>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.line-art').forEach(el=>io.observe(el));
+</script></body></html>

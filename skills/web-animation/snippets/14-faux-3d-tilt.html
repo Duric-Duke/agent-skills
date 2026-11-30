@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14 Faux 3D tilt</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: tilts toward a mouse or pen only; touch and reduced motion get a flat card */
+.tilt{width:min(100%,22rem);aspect-ratio:1.6;border-radius:1.25rem;padding:1.5rem;color:#fff;background:linear-gradient(135deg,#14181f,#5b1580);
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease-out);box-shadow:0 20px 40px -20px rgba(20,24,31,.6)}
+.tilt .chip{width:3rem;height:2.2rem;border-radius:.4rem;background:var(--accent-2);transform:translateZ(30px)}
+.tilt-wrap{transform-style:preserve-3d}
+</style></head><body>
+<header class="demo-head"><h1>14 Faux 3D tilt</h1><p>Move a mouse over the card. <a href="index.html">All effects</a></p></header>
+<div class="stage"><div class="tilt"><div class="chip"></div><p>MEMBER CARD</p></div></div>
+<script>
+const card=document.querySelector('.tilt');
+if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+  let raf=0;
+  card.addEventListener('pointermove',e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=card.getBoundingClientRect();
+    card.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');card.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-14+'deg')})});
+  card.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')});
+}
+</script></body></html>

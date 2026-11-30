@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27 Neumorphic toggle</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: soft extrusion for ONE control; the label carries the meaning because soft shadows alone fail contrast */
+.neu-wrap{padding:3rem;border-radius:1.5rem;background:#e6e7ee;display:inline-flex;gap:1rem;align-items:center}
+.neu{width:5rem;height:5rem;border-radius:1.25rem;border:0;background:#e6e7ee;color:#3b3f4a;font-weight:800;
+  box-shadow:8px 8px 16px #c4c5cc,-8px -8px 16px #fff;transition:box-shadow .2s var(--ease-out),color .2s}
+.neu[aria-pressed=true]{color:var(--accent);box-shadow:inset 6px 6px 12px #c4c5cc,inset -6px -6px 12px #fff}
+@media (prefers-reduced-motion:reduce){.neu{transition:none}}
+</style></head><body>
+<header class="demo-head"><h1>27 Neumorphic toggle</h1><p>Presses in when on. Use for one or two controls, not a layout. <a href="index.html">All effects</a></p></header>
+<div class="stage"><div class="neu-wrap"><button class="neu" type="button" aria-pressed="false">OFF</button><span>Night mode</span></div></div>
+<script>document.querySelector('.neu').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'ON':'OFF'};</script>
+</body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26 Hover reveal</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: details slide up on hover AND keyboard focus; on touch screens they are always shown */
+.reveal-card{position:relative;display:block;overflow:hidden;border-radius:1rem;aspect-ratio:4/5;max-width:18rem;color:#fff;text-decoration:none;background:linear-gradient(160deg,#5b1580,#14181f)}
+.reveal-card h3{position:absolute;left:1.25rem;top:1.25rem;margin:0}
+.reveal-card .more{position:absolute;inset:auto 0 0 0;padding:1.25rem;background:rgba(20,24,31,.88)}
+@media (hover:hover){
+  .reveal-card .more{transform:translateY(100%);transition:transform .3s var(--ease-out)}
+  .reveal-card:hover .more,.reveal-card:focus-visible .more{transform:none}
+}
+@media (hover:hover) and (prefers-reduced-motion:reduce){.reveal-card .more{transition:none}}
+</style></head><body>
+<header class="demo-head"><h1>26 Hover reveal</h1><p>Hover or Tab to the card. <a href="index.html">All effects</a></p></header>
+<div class="stage"><a class="reveal-card" href="#"><h3>Website care</h3><span class="more">Monthly updates, checks and fixes. From a fixed monthly fee.</span></a></div>
+</body></html>

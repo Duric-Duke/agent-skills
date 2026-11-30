@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 Animated icons</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: icons move because something happened, never on their own */
+.icon-btn{display:inline-grid;place-items:center;width:3rem;height:3rem;border-radius:.75rem;border:1px solid #d6d3cc;background:#fff;color:var(--ink)}
+.icon-btn svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.burger line{transition:transform .25s var(--ease-out),opacity .15s;transform-origin:12px 12px}
+.burger[aria-expanded=true] .l1{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] .l2{opacity:0}
+.burger[aria-expanded=true] .l3{transform:translateY(-6px) rotate(-45deg)}
+.heart path{fill:transparent;transition:fill .2s,transform .25s var(--ease-out);transform-origin:center}
+.heart[aria-pressed=true]{color:#b42318}.heart[aria-pressed=true] path{fill:currentColor;transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){.burger line,.heart path{transition:none}}
+</style></head><body>
+<header class="demo-head"><h1>11 Animated icons</h1><p>Menu to close, and a heart that fills. <a href="index.html">All effects</a></p></header>
+<div class="stage" style="display:flex;gap:1rem">
+<button class="icon-btn burger" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><line class="l1" x1="4" y1="6" x2="20" y2="6"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="18" x2="20" y2="18"/></svg></button>
+<button class="icon-btn heart" aria-pressed="false" aria-label="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+</div>
+<script>
+document.querySelector('.burger').onclick=e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu')};
+document.querySelector('.heart').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+</script></body></html>

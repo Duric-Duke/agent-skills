@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15 Scroll snap and scroll progress</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: snap carousel with buttons (no autoplay) + a progress bar linked to the row's scroll where supported */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,18rem);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1rem;padding:0 1rem 1rem;scroll-timeline:--rail x}
+.rail > article{scroll-snap-align:start;aspect-ratio:4/5;border-radius:1rem;background:#fff;border:1px solid #e2ded5;padding:1.25rem;display:flex;align-items:flex-end;font-weight:700}
+.rail-bar{height:4px;margin:0 1rem;background:#e2ded5;border-radius:4px;overflow:hidden}
+.rail-bar span{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(.25)}
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion:no-preference){.rail-bar span{animation:grow linear both;animation-timeline:--rail}}
+  .stage{timeline-scope:--rail}
+}
+@keyframes grow{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
+.rail-nav{display:flex;gap:.5rem;padding:1rem}
+.rail-nav button{min-width:2.75rem;min-height:2.75rem;border-radius:50%;border:1px solid #c9c5bc;background:#fff}
+@media (prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}}
+</style></head><body>
+<header class="demo-head"><h1>15 Scroll snap and scroll progress</h1><p>Swipe or use the buttons. The bar follows the row (in browsers with scroll timelines). <a href="index.html">All effects</a></p></header>
+<div class="stage">
+<div class="rail" tabindex="0" aria-label="Services"><article>Web design</article><article>Website care</article><article>Forms and email</article><article>Donations</article><article>Photos and video</article></div>
+<div class="rail-bar" aria-hidden="true"><span></span></div>
+<div class="rail-nav"><button type="button" aria-label="Previous" data-dir="-1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" aria-label="Next" data-dir="1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</div>
+<script>
+const rail=document.querySelector('.rail');
+document.querySelectorAll('.rail-nav button').forEach(b=>b.onclick=()=>rail.scrollBy({left:b.dataset.dir*rail.firstElementChild.offsetWidth}));
+</script></body></html>

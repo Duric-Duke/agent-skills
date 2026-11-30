@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 Scrollytelling</title><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: the figure stays pinned; each text step swaps it when the step reaches the middle of the screen */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:60rem;margin:auto;padding:0 clamp(1rem,5vw,3rem)}
+.story-figure{position:sticky;top:15vh;height:70vh;display:grid;place-items:center}
+.story-figure .frame{width:100%;aspect-ratio:1;border-radius:1rem;display:grid;place-items:center;font-size:4rem;font-weight:800;color:#fff;background:var(--accent);transition:background .4s var(--ease-out)}
+.story-steps .step{min-height:70vh;display:flex;align-items:center;opacity:.35;transition:opacity .3s}
+.story-steps .step.on{opacity:1}
+@media (max-width:760px){.story{grid-template-columns:1fr}.story-figure{top:0;height:40vh;z-index:1;background:var(--paper)}}
+@media (prefers-reduced-motion:reduce){.story-figure .frame,.story-steps .step{transition:none}}
+</style></head><body>
+<header class="demo-head"><h1>02 Scrollytelling</h1><p>How a donation becomes a food parcel, in three steps. <a href="index.html">All effects</a></p></header>
+<section class="story" aria-label="How a donation becomes a food parcel">
+  <div class="story-figure" aria-hidden="true"><div class="frame">1</div></div>
+  <div class="story-steps">
+    <div class="step" data-label="1" data-colour="#5b1580"><p><strong>You give.</strong> Your donation reaches the charity's account the same day.</p></div>
+    <div class="step" data-label="2" data-colour="#0f7b3f"><p><strong>We buy.</strong> Volunteers buy staples in bulk from a local wholesaler.</p></div>
+    <div class="step" data-label="3" data-colour="#a16207"><p><strong>Families receive.</strong> Parcels go out at the monthly distribution day.</p></div>
+  </div>
+</section>
+<div class="spacer"></div>
+<script>
+const frame=document.querySelector('.story-figure .frame');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s===e.target));
+  frame.textContent=e.target.dataset.label;frame.style.background=e.target.dataset.colour}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.step').forEach(s=>io.observe(s));
+</script></body></html>

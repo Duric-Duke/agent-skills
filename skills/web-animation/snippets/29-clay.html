@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29 Clay</title><!-- overshoot-ok: the squash and spring is the clay look itself --><link rel="stylesheet" href="_base.css">
+<style>
+/* COPY: puffy button that squashes and springs back on press (playful brands only) */
+.clay{min-height:3.5rem;padding:.9rem 2rem;border:0;border-radius:1.5rem;background:#a5b4fc;color:#1e1b4b;font-weight:800;font-size:1.1rem;
+  box-shadow:inset -6px -6px 12px rgba(30,27,75,.18),inset 6px 6px 12px rgba(255,255,255,.6),0 12px 24px -8px rgba(30,27,75,.35)}
+@media (prefers-reduced-motion:no-preference){.clay:active{animation:squish .35s cubic-bezier(.34,1.56,.64,1)}}
+.clay:active{background:#818cf8}
+@keyframes squish{30%{transform:scale(1.08,.9)}60%{transform:scale(.96,1.04)}100%{transform:none}}
+</style></head><body>
+<header class="demo-head"><h1>29 Clay</h1><p>The one place overshoot easing is part of the look. Not for serious subjects. <a href="index.html">All effects</a></p></header>
+<div class="stage"><button class="clay" type="button">Start the quiz</button></div>
+</body></html>
