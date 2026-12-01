@@ -1,0 +1,48 @@
+# Render Blueprint: website + CMS + Postgres. Replace names and commands, commit, then New -> Blueprint.
+services:
+  - type: web
+    name: site
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: node server/index.mjs
+    healthCheckPath: /healthz
+    buildFilter:
+      paths: ["server/**", "site/**", "content/**", "package*.json"]
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CMS_HOSTPORT          # host:port on the private network; the app adds http://
+        fromService: { type: web, name: cms, property: hostport }
+      - key: CMS_API_KEY
+        sync: false                # asked for when the Blueprint is created
+      - key: CACHE_SECONDS
+        value: "60"
+
+  - type: web
+    name: cms
+    runtime: node
+    plan: starter
+    rootDir: cms
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /admin/login
+    disk:
+      name: media
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase: { name: db, property: connectionString }
+      - key: PAYLOAD_SECRET
+        generateValue: true
+      - key: MEDIA_DIR
+        value: /data/media
+      - key: WEBSITE_API_KEY
+        sync: false
+
+databases:
+  - name: db
+    plan: basic-256mb

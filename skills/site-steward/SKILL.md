@@ -60,6 +60,6 @@ Open a playbook when the task touches its area; each holds the procedure and the
 `templates/`: `send.php` form mailer, `htaccess-static.txt`. When these files are not attached, ask the person to attach them before relying on their exact contents.
 
 
-Related skills in this collection: `web-animation` (choosing and building motion: one focal effect per section from 31 effect types, with runnable snippets), `design-review`, `device-check`, `site-tests`, `honest-content`, `media-pipeline`, `visual-direction`.
+Related skills in this collection: `app-hosting` (sites with a CMS, database or uploads on Railway, Render, Fly.io, Vercel, DigitalOcean or Coolify), `web-animation` (choosing and building motion: one focal effect per section from 31 effect types, with runnable snippets), `design-review`, `device-check`, `site-tests`, `honest-content`, `media-pipeline`, `visual-direction`.
 
 All paths (`playbooks/`, `tools/`, `templates/`) are relative to this skill's folder.

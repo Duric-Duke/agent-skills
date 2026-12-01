@@ -7,6 +7,7 @@ Skills for AI coding agents (Claude Code, Cursor, Codex, ChatGPT, Gemini and oth
 | Skill | Use it when |
 |---|---|
 | [`site-steward`](skills/site-steward/SKILL.md) | Any website job for a non-technical owner: edits, redesigns, forms and email, stylesheets, deploys, handovers. The main agent; it opens ten playbooks as needed. |
+| [`app-hosting`](skills/app-hosting/SKILL.md) | A site with a CMS, database or uploads: choose and set up Railway, Render, Fly.io, Vercel, DigitalOcean or a Coolify VPS, keep the site up when the CMS is down, move between hosts. Includes templates, a CMS playbook and a smoke test. |
 | [`design-review`](skills/design-review/SKILL.md) | After a visible change or when asked to critique: two independent reviews (design judgement and measured browser evidence), then fixes. |
 | [`device-check`](skills/device-check/SKILL.md) | "Make it work on phones and tablets": every page at eight device sizes with real mobile emulation, then fixes. Includes the checker script. |
 | [`site-tests`](skills/site-tests/SKILL.md) | Adding a feature or fixing a bug: tests first, against the built site, with Node's built-in runner. |

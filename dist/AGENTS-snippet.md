@@ -2,6 +2,7 @@
 
 Skills live in `.agent-skills/skills/<name>/SKILL.md`. Before a task, read the skill whose description fits:
 
+- **app-hosting**: Hosts websites that need a running server, a database or uploaded files (a CMS such as Payload, Directus or WordPress, a Node app, form messages) on Railway, Render, Fly.io, Vercel, DigitalOcean App Platform or a Coolify VPS, and moves them between hosts. Use when choosing or comparing hosts, deploying or migrating a site with a CMS or database, setting up a CMS for an owner, or when uploads vanish, the CMS is down or the host's config stops being read.
 - **design-review**: Reviews a built website or page with two independent assessments (a design judgement and measured browser evidence), then fixes what they find. Use after any visible change, a redesign, or when someone asks "review", "critique", "is this good", "check the design" or "is it accessible".
 - **device-check**: Proves a website works on phones, tablets and desktops by opening every page at eight real device sizes with mobile emulation and fixing what breaks. Use when asked to make a site "work on mobile", "responsive", "compatible with phones and tablets", or before shipping a layout change.
 - **honest-content**: Keeps a website's words, numbers, photos and captions true to what the owner has actually supplied, and treats the people in photos with dignity. Use when writing or editing site copy, captions, events, donation wording, impact claims, or choosing photos of people, especially for charities.

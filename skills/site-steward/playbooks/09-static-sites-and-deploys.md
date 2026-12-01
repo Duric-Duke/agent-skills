@@ -1,6 +1,6 @@
 # Static sites and deploys (Next.js / Astro export, Vercel, Netlify)
 
-For sites built from source into plain files and deployed by a command or a git push.
+For sites built from source into plain files and deployed by a command or a git push. A site with a running server, CMS, database or uploads belongs to the `app-hosting` skill.
 
 ## Shape of the project
 - **One source of facts.** Every name, number, address, date and link lives in one content file (`src/content/site.ts` or similar); pages read from it. A changed phone number is a one-line edit, and tests can check the facts in one place.

@@ -4,6 +4,232 @@ Each section below is one skill. Use the one whose description matches the task.
 
 ---
 
+<!-- skill: app-hosting -->
+> **When to use:** Hosts websites that need a running server, a database or uploaded files (a CMS such as Payload, Directus or WordPress, a Node app, form messages) on Railway, Render, Fly.io, Vercel, DigitalOcean App Platform or a Coolify VPS, and moves them between hosts. Use when choosing or comparing hosts, deploying or migrating a site with a CMS or database, setting up a CMS for an owner, or when uploads vanish, the CMS is down or the host's config stops being read.
+
+
+# App hosting
+
+A static site can live anywhere for free (see the site-steward playbook `09-static-sites-and-deploys.md`). This skill is for the harder case: a site with **moving parts** (web server, CMS, database, uploaded files, secrets) that must survive restarts, redeploys and a change of host. The work is keeping every part **portable**, so the host is a choice you can change in an afternoon, not a trap.
+
+Files in this skill:
+- `playbooks/cms.md`: choosing a CMS for a non-technical owner, the content model, and the pattern that keeps the site up when the CMS is down.
+- `playbooks/<host>.md`: `railway.md`, `render.md`, `fly.md`, `vercel.md`, `digitalocean.md`, `coolify.md`. Each has the setup, the config file and the traps already paid for.
+- `templates/`: `Dockerfile` (Node), `render.yaml`, `fly.toml`, `content-source.mjs` (CMS values over defaults with a cache) and its test, `node --test templates/`.
+- `scripts/smoke.mjs`: `node scripts/smoke.mjs https://site.example [https://cms.example]` checks the deployed site and CMS answer, over HTTPS, quickly.
+
+## 1. Inventory the moving parts
+List each part and where it lives today:
+- **Processes:** website server, CMS, workers or cron.
+- **State:** database (engine, version, size), uploaded files (where on disk, how big), anything else written at run time.
+- **Settings:** every environment variable, marked *secret* or *plain*, and which part reads it.
+- **Edges:** domains and DNS host, where email (MX) lives, outside services (payments, maps, mail sending).
+
+*Done when* nothing the site needs at run time is missing from the list. A part you forgot is the part that breaks after the move.
+
+## 2. Choose the host
+Match the owner, not the trend. Prices checked 1 Dec 2026 (US$); confirm on the host's pricing page before quoting.
+
+| Host | Pick it when | Files on disk? | Rough monthly cost |
+|---|---|---|---|
+| **Railway** | Fastest setup for several services plus Postgres, deploy on git push | Yes (volume) | Hobby $5 incl. $5 usage; 30-day trial with $5 |
+| **Render** | Closest like-for-like alternative to Railway; one `render.yaml` describes everything | Yes (disk, paid plans only) | Web service from $7; Postgres from about $6; disk $0.25/GB |
+| **Fly.io** | Visitors in one region far from the US/EU (it has Johannesburg, `jnb`); Docker-based | Yes (volume, one machine per volume) | Small machine a few dollars; Managed Postgres from about $38 and not in `jnb` |
+| **Vercel** | The site and CMS are one Next.js app (Payload 3 fits), the team already uses Vercel | **No**: files go to Vercel Blob or S3 | Hobby free but non-commercial; Pro $20 per seat |
+| **DigitalOcean App Platform** | Predictable flat prices, owner wants one big-name provider | **No**: files go to Spaces (S3) | App from about $5; Postgres from about $15 |
+| **Coolify on a VPS** (Hetzner, DigitalOcean, any Linux) | Cheapest for several client sites on one server, and someone will patch it | Yes (Docker volumes) | The VPS only, about $5–10 for 2 vCPU / 4 GB |
+
+Rules of thumb:
+- **Client business sites are commercial**: no free hobby tiers that forbid it, and no free databases that expire (Render's free Postgres is deleted after 30 days plus 14 days' grace).
+- **The owner owns the account and the bill.** Set up the host under the owner's (or the agency's) account with their card; you get a team seat. Leaving should never need your password.
+- **Region:** put the database and the app in the same region. An app in Johannesburg calling a database in Frankfurt is slower than both in Frankfurt.
+- **Hosts without disks** (Vercel, DigitalOcean App Platform, Render free) need object storage for uploads from day one.
+
+*Done when* the choice is written with one sentence of why, the monthly cost, and who pays.
+
+## 3. Make the app portable
+Do these once and every host becomes a config file:
+- **Port from the environment:** listen on `process.env.PORT`.
+- **A health check:** `GET /healthz` returns 200 quickly without touching the CMS; the host uses it to decide a deploy worked.
+- **Secrets only in the host's variables** (and a git-ignored local file), never in the repo, never printed in logs or chat.
+- **Migrations and seed on start:** the CMS applies committed migrations and adds missing starter records (admin, website login, default content) on boot, idempotently, so a fresh host comes up complete.
+- **Files in one place:** uploads go to one directory from a variable (`MEDIA_DIR=/data/media`) on a mounted volume, or to object storage. Never to the app folder, which is wiped on redeploy.
+- **The site works without the CMS:** CMS values are layered over a defaults file and cached; when the CMS is down the site shows the last good values (see `playbooks/cms.md` and `templates/content-source.mjs`).
+- **Private networking** between site and CMS when the host offers it, so the CMS API is not the only path in.
+- **Pinned runtimes:** the Node version the CMS needs (Payload 3 needs Node 22+) in `engines`, the Dockerfile or the host's setting.
+
+*Done when* the app starts from a clean checkout with only environment variables set, and stopping the CMS leaves the site serving pages.
+
+## 4. Deploy
+Open the host's playbook and follow it. Order: database → CMS (migrations run, admin exists) → website pointed at the CMS → domains last. Deploying, buying a plan, adding a domain and changing DNS are outward-facing: do them only on the person's request, and write the exact DNS records for whoever controls the DNS.
+
+*Done when* every service shows a healthy deploy on the host.
+
+## 5. Verify
+- `node scripts/smoke.mjs <site URL> <CMS URL>`: every check passes.
+- Sign in to the CMS admin; edit one field; see it on the site within the cache time.
+- Upload a photo, **redeploy the CMS, and check the photo is still there**. This is the test that catches a missing volume.
+- Send a test form; find it in the CMS.
+- Stop or break the CMS URL for a minute: the site still renders.
+
+*Done when* all five pass, or each failure has a cause and an owner.
+
+## 6. Hand over
+Tell the owner in plain words: where it is hosted and what it costs each month; who owns the account and the card; how to sign in to the CMS and what each section changes (a table, see `playbooks/cms.md`); how long edits take to show; what happens if the CMS is down; where backups are and how often. Record hosts, service names, variable names (not values) and dates in the project's notes.
+
+## Moving between hosts
+Run steps 1–5 on the new host while the old one keeps serving. Copy the database (`pg_dump` → `pg_restore`) and the files (download the volume or bucket, upload to the new one) last, after a short content freeze. Switch DNS, keep the old host running for a week, then remove it with the owner's OK.
+
+# CMS for a non-technical owner
+
+## Choose
+| CMS | Fits when | Hosting it needs |
+|---|---|---|
+| **Payload 3** | You want a tailored admin with roles, image sizes and form messages, in TypeScript | A Node 22+ service (it is a Next.js app), Postgres (or MongoDB/SQLite), a volume or object storage |
+| **Directus** | The data already lives in a SQL database, or you want a ready admin with no code | A Docker service, a SQL database, a volume or object storage |
+| **Decap CMS / Sveltia CMS** (git-based) | A static site with a few editable pages; edits become commits | Nothing extra: an admin page on the static site plus a Git login (Netlify Identity, a GitHub OAuth app) |
+| **WordPress** (headless or as is) | The owner already knows it or already pays for it | PHP and MySQL, usually the existing shared hosting |
+| **Hosted (Sanity, Contentful, Storyblok)** | No server to look after at all | None, but content lives with the vendor and free tiers have limits |
+
+Default: **git-based** for a static brochure site; **Payload** when the owner edits many structured records (branches, hours, prices, photos) or the site saves form messages.
+
+## Model only what the owner edits
+Ask what they change in a normal month. Usually: contact details and hours per branch, photos in fixed places, optional price lists, form messages with a status (New / Replied / Done). Everything else stays in code. Labels and help text in the owner's words ("Photos on the site", "Short description of the photo").
+
+## Roles
+- **Admin**: the developer; manages users and structure.
+- **Editor**: the owner; edits content, reads messages, cannot manage logins.
+- **Website**: the site server; signs in with an API key, reads content, saves form messages, cannot read messages.
+Create the owner's editor login with their own email; share a temporary password through the owner's preferred private channel and ask them to change it.
+
+## Keep the site up when the CMS is down
+- A `content/defaults.json` holds today's real values. The CMS adapter fetches content, the site merges non-empty CMS values over the defaults, caches the result for `CACHE_SECONDS` (60 is fine), and on any error keeps serving the last good copy, or the defaults. `templates/content-source.mjs` is the pattern.
+- One adapter per CMS behind the same three calls (`fetchContent`, `saveForm`, `fetchMedia`) so a CMS swap is one file.
+- Forms: if the CMS cannot save a message, fall back to the visitor's email app (a `mailto:` with the message) rather than losing it.
+- The CMS's seed data and the site's defaults must not drift: a test compares them.
+
+## Photos
+- **Replaceable photos by key:** the site has named slots (`hero-home`, `team-photo`); the CMS has a "Photos on the site" list where the owner picks a slot and an uploaded image. Keep the list of keys in a JSON file and a test that fails when a new image in the site has no key.
+- Make web sizes on upload (for example 900 and 1600 px WebP) and have the site pick the smallest copy at least as wide as it needs.
+- Serve images through the website (`/media/<id>?w=900`) so the CMS address can change without touching pages.
+
+## Static copies need a rebuild
+If the live site is a static export (uploaded by FTP, or a static host), CMS edits reach it only after a rebuild and upload. Say this to the owner in the handover, or add a deploy hook the CMS calls on save.
+
+## Owner guide (put this in the handover)
+A table: *In the admin panel* → *What it changes on the site*, one row per section, plus: how long edits take to show, what "empty box keeps today's value" means, and who to call when something looks wrong.
+
+# Coolify on a VPS
+
+A self-hosted dashboard (like Railway) on your own Linux server. Cheapest way to run several client sites, at the price of patching the server yourself.
+
+## Set up
+1. A VPS with at least 2 vCPU, 2 GB RAM, 30 GB disk (4 GB RAM if it builds Next.js apps). Ubuntu LTS. Hetzner offers Coolify as a one-click app.
+2. Install with the official one-line script from coolify.io/docs (it installs Docker; remove a snap-installed Docker first). Open the dashboard, create the admin, then **turn on two-factor sign-in**.
+3. Connect GitHub (the Coolify GitHub App), add each app as a resource; add Postgres as a database resource; persistent storage for uploads (`/data`).
+4. Domains: point an A record at the server; Coolify gets HTTPS certificates automatically.
+5. **Backups:** schedule database backups to S3-compatible storage in Coolify, and test a restore. A VPS without off-server backups is one disk failure from losing every client.
+
+## Who looks after it
+Operating system updates, Coolify updates, firewall (only 22, 80, 443 open; SSH by key), disk space and monitoring are yours. Put that in the care plan you sell, or choose a managed host instead.
+
+# DigitalOcean App Platform
+
+Managed containers from a repo or image, described by an app spec (`.do/app.yaml`), with Managed Databases beside them.
+
+## Set up
+1. Create the app from the repo; add each component (web service for the site, web service for the CMS) with its source directory and run command.
+2. Add a **Managed Postgres** (or a dev database for previews) and bind it; the app gets `${db.DATABASE_URL}`.
+3. **No persistent disk** for app components: uploads go to **Spaces** (S3-compatible). Payload: `@payloadcms/storage-s3` with the Spaces endpoint, region, bucket, key and secret.
+4. Export the spec (`doctl apps spec get <app-id>`) into `.do/app.yaml`, commit it, and check edits with `doctl apps spec validate`.
+5. Domains in the app's Settings; certificates are automatic.
+
+## Traps
+- Choose the region once (Frankfurt or London are nearest to southern Africa among the usual choices); app and database in the same one.
+- Instance sizes are fixed monthly prices: easy to quote, but a Next.js build may need more memory than the smallest size; build failures with "killed" mean memory.
+
+# Fly.io
+
+Docker images run as Machines in regions you choose. Johannesburg is `jnb` (check the current list with `fly platform regions`).
+
+## Set up
+1. `fly launch --no-deploy` in the app folder; keep or replace the generated `fly.toml` (see `templates/fly.toml`).
+2. Volume for uploads: `fly volumes create data --region jnb --size 1`, mounted by `[mounts] source = "data", destination = "/data"`. **A volume belongs to one Machine in one region**: run the CMS as one Machine (`fly scale count 1`) or move files to object storage (Tigris, S3).
+3. Secrets: `fly secrets set PAYLOAD_SECRET=… DATABASE_URL=…` (each set restarts the app).
+4. `fly deploy`. Health checks in `[[http_service.checks]]`.
+5. Domain: `fly certs add www.example.co.za`, then the records it prints at the DNS host.
+
+## Database choices
+- **Fly Managed Postgres**: from about $38/month and only in some regions (not `jnb` as of late 2026). An app in `jnb` with the database in Frankfurt pays latency on every query.
+- An outside Postgres (Neon, Supabase) in the nearest region, or a self-run Postgres Machine with a volume (you handle backups and failover).
+- For a small SA site, putting app and database together in Europe can beat app-in-`jnb`, database-far-away. Measure before promising "faster".
+
+## Traps
+- `auto_stop_machines` saves money but the first visitor after idle waits for a cold start; set `min_machines_running = 1` for the website.
+- `fly launch` may create two Machines for availability; with one volume only one can mount it.
+
+# Railway
+
+Projects hold services (one per process), databases and volumes. Deploys on push to the linked branch.
+
+## Set up
+1. New project → **Deploy from GitHub repo** for each service. For a monorepo set the service's **Root Directory** (`/cms`) and **Watch Paths** (`/cms/**`) so a website change does not rebuild the CMS.
+2. Add **Postgres** from the project canvas. Reference it: `DATABASE_URL=${{Postgres.DATABASE_URL}}`. Several apps can share one database in separate schemas (Payload: `schemaName`).
+3. **Volume** for uploads: attach to the CMS service, mount at `/data`, set `MEDIA_DIR=/data/media`. If the app runs as a non-root user and cannot write, set `RAILWAY_RUN_UID=0`.
+4. **Private networking** from site to CMS: `CMS_URL=http://${{cms.RAILWAY_PRIVATE_DOMAIN}}:3000` (the CMS must listen on that port).
+5. Health check path per service (`/healthz`, or `/admin/login` for Payload).
+6. Domains: Settings → Networking → Custom Domain; add the CNAME and the `_railway-verify` TXT record it shows at the DNS host.
+
+CLI: `npx -y @railway/cli@latest` (`login`, `link`, `up`, `logs`, `variables`). Keep secrets out of shell history.
+
+## Config as code changed on 1 Dec 2026
+`railway.json` / `railway.toml` are **no longer read** after 2026-12-01. The replacement is `.railway/railway.ts`.
+- `railway config migrate` writes `.railway/railway.ts` from the old files (`--apply`, `--apply --delete-files`).
+- Before applying, run `railway config plan` and compare with what actually runs (builder, start command, health check, root directory). Generated files have copied old builders that production no longer used.
+- Don't leave a service half on the old file and half on the new one.
+- After applying, redeploy and check each service's settings in the dashboard.
+
+## Plans and traps
+- Trial: 30 days or $5, whichever ends first, then the Free plan ($1/month credit). Hobby: $5/month including $5 usage. The trial allowed **one custom domain**; plan the second before launch day.
+- A service whose root `railway.json` belongs to another service will start the wrong app: give each service its own config.
+- Removing a service deletes its volume. Back up first: `pg_dump` through `railway connect`, and copy the volume's files out.
+- The database has no public address unless you add one; keep it that way and use `railway connect` for maintenance.
+
+# Render
+
+Everything in one `render.yaml` (a Blueprint) at the repo root: services, databases, disks, variables. `templates/render.yaml` is a site + CMS + Postgres starting point.
+
+## Set up
+1. Commit `render.yaml`; Dashboard → **New → Blueprint** → pick the repo. Render shows what it will create; variables marked `sync: false` are asked for here.
+2. Paid plan (Starter or higher) for anything that must stay awake or keep files: free web services sleep after 15 minutes idle, take about a minute to wake, and lose their filesystem on every restart.
+3. **Disk** for uploads: `disk: { name: media, mountPath: /data, sizeGB: 1 }`, `MEDIA_DIR=/data/media`. A service with a disk runs one instance and has a short pause on deploy (no zero-downtime).
+4. **Private networking:** `fromService` with `property: hostport` gives `host:port`; the app prepends `http://`.
+5. Node version: `NODE_VERSION=22` variable or `engines.node` in `package.json`.
+6. Custom domain: service → Settings → Custom Domains; CNAME to the `onrender.com` host (or the A record it gives for the bare domain). Certificates are automatic.
+
+## Traps
+- **Free Postgres expires** after 30 days (14 days' grace, then deleted, no backups). Never for a client.
+- `rootDir` makes a monorepo service build only from its folder; set `buildFilter.paths` too so unrelated commits don't redeploy it.
+- `generateValue: true` makes a random secret once; it is kept across deploys. Good for `PAYLOAD_SECRET`.
+
+# Vercel (site and CMS as one Next.js app)
+
+Serverless: no long-running process and **no disk**. Payload 3 runs here because it is a Next.js app, with a hosted database and object storage.
+
+## Set up
+1. Database: a Postgres from the Vercel Marketplace (Neon) or any hosted Postgres; use Payload's `@payloadcms/db-postgres` with the connection string (pooled URL for the app).
+2. Uploads: `@payloadcms/storage-vercel-blob` with `BLOB_READ_WRITE_TOKEN`; set `clientUploads: true` so files over the request size limit go straight from the browser to Blob.
+3. Migrations in the build: `"build": "payload migrate && next build"` (serverless functions should not migrate on every cold start).
+4. Secrets in Project → Settings → Environment Variables, per environment (Production, Preview).
+5. Preview deployments share the production database unless you give Preview its own; do that before an editor tests on a preview URL.
+
+## Traps
+- Hobby is for non-commercial use; client business sites belong on Pro.
+- Long jobs (big imports, image batches) hit function time limits; run them locally against the production database or as a background job elsewhere.
+- For a static site with no CMS, see the site-steward playbook `09-static-sites-and-deploys.md` instead.
+
+---
+
 <!-- skill: design-review -->
 > **When to use:** Reviews a built website or page with two independent assessments (a design judgement and measured browser evidence), then fixes what they find. Use after any visible change, a redesign, or when someone asks "review", "critique", "is this good", "check the design" or "is it accessible".
 
@@ -254,7 +480,7 @@ Open a playbook when the task touches its area; each holds the procedure and the
 `templates/`: `send.php` form mailer, `htaccess-static.txt`. When these files are not attached, ask the person to attach them before relying on their exact contents.
 
 
-Related skills in this collection: `web-animation` (choosing and building motion: one focal effect per section from 31 effect types, with runnable snippets), `design-review`, `device-check`, `site-tests`, `honest-content`, `media-pipeline`, `visual-direction`.
+Related skills in this collection: `app-hosting` (sites with a CMS, database or uploads on Railway, Render, Fly.io, Vercel, DigitalOcean or Coolify), `web-animation` (choosing and building motion: one focal effect per section from 31 effect types, with runnable snippets), `design-review`, `device-check`, `site-tests`, `honest-content`, `media-pipeline`, `visual-direction`.
 
 All paths (`playbooks/`, `tools/`, `templates/`) are relative to this skill's folder.
 
@@ -538,7 +764,7 @@ Update an entry when it changes; delete it when it turns out wrong. Read the not
 
 # Static sites and deploys (Next.js / Astro export, Vercel, Netlify)
 
-For sites built from source into plain files and deployed by a command or a git push.
+For sites built from source into plain files and deployed by a command or a git push. A site with a running server, CMS, database or uploads belongs to the `app-hosting` skill.
 
 ## Shape of the project
 - **One source of facts.** Every name, number, address, date and link lives in one content file (`src/content/site.ts` or similar); pages read from it. A changed phone number is a one-line edit, and tests can check the facts in one place.

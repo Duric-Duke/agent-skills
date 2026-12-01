@@ -1,0 +1,30 @@
+# Fly.io: one CMS Machine in Johannesburg with a volume for uploads. `fly launch --no-deploy` then edit.
+app = "example-cms"
+primary_region = "jnb"
+
+[build]                      # uses ./Dockerfile
+
+[env]
+  PORT = "3000"
+  MEDIA_DIR = "/data/media"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1   # avoid a cold start for the first visitor
+
+  [[http_service.checks]]
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/admin/login"
+
+[mounts]
+  source = "data"            # fly volumes create data --region jnb --size 1
+  destination = "/data"
+
+[[vm]]
+  memory = "1gb"
